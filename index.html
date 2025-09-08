@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XeinHack - Game Keys Store</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;color:#333;}
+.container {max-width:1200px;margin:0 auto;padding:20px;}
+.header {text-align:center;margin-bottom:40px;padding:30px 0;}
+.header h1 {font-size:3rem;color:white;text-shadow:2px 2px 4px rgba(0,0,0,0.3);margin-bottom:10px;}
+.header p {font-size:1.2rem;color:rgba(255,255,255,0.9);}
+.reminder-note {background:linear-gradient(45deg,#ff6b6b,#ee5a52);color:white;padding:15px 20px;border-radius:10px;text-align:center;margin-bottom:30px;font-weight:bold;box-shadow:0 5px 15px rgba(255,107,107,0.3);}
+.products-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-bottom:40px;}
+.product-card {background:white;border-radius:15px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.2);transition:transform 0.3s ease,box-shadow 0.3s ease;text-align:center;}
+.product-card:hover {transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.3);}
+.product-icon {width:80px;height:80px;margin:0 auto 20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.delta-icon {background:linear-gradient(135deg,#2c3e50,#34495e);color:#e74c3c;}
+.pubg-icon {background:linear-gradient(135deg,#ff9500,#ffb84d);color:white;}
+.product-title {font-size:1.5rem;font-weight:bold;margin-bottom:10px;color:#333;}
+.product-price {font-size:1.2rem;font-weight:bold;color:#667eea;margin:20px 0 15px 0;}
+.price-select {width:100%;padding:12px;border:2px solid #ddd;border-radius:8px;font-size:1rem;background:white;color:#333;cursor:pointer;transition:border-color 0.3s ease;margin-bottom:20px;}
+.price-select:focus {outline:none;border-color:#667eea;}
+.buy-btn {background:linear-gradient(45deg,#667eea,#764ba2);color:white;border:none;padding:12px 30px;border-radius:25px;font-size:1rem;font-weight:bold;cursor:pointer;transition:transform 0.2s ease;width:100%;}
+.buy-btn:hover {transform:scale(1.05);}
+.hamburger-menu {position:fixed;top:20px;left:20px;z-index:2000;cursor:pointer;}
+.hamburger-lines span {display:block;width:30px;height:3px;margin:6px 0;background-color:white;transition:all 0.3s ease;}
+.menu-links {display:none;position:fixed;top:60px;left:20px;background:rgba(0,0,0,0.9);border-radius:10px;flex-direction:column;padding:15px 25px;z-index:2000;}
+.menu-links a {color:white;text-decoration:none;padding:10px 0;font-size:1.1rem;font-weight:bold;transition:color 0.3s ease;}
+.menu-links a:hover {color:#667eea;}
+@media(max-width:768px){.header h1{font-size:2rem;}.price-select{font-size:0.9rem;}}
+</style>
+</head>
+<body>
+
+<!-- Hamburger Menu -->
+<div class="hamburger-menu" id="hamburgerMenu">
+    <div class="hamburger-lines" id="hamburgerLines">
+        <span></span><span></span><span></span>
+    </div>
+    <div class="menu-links" id="menuLinks">
+        <a href="index.html" onclick="hideMenu()">Home</a>
+        <a href="track.html" onclick="hideMenu()">Track Order</a>
+        <a href="admin.html" onclick="hideMenu()">Admin Panel</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>🎮 XeinHack</h1>
+        <p>Your Premium Game Keys Store</p>
+    </div>
+
+    <div class="reminder-note">
+        📸 REMINDER: Please screenshot crypto payment and receipt
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+        <div class="product-card">
+            <div class="product-icon delta-icon">⚔️</div>
+            <div class="product-title">Delta Key</div>
+            <div class="product-price">Starting from $5</div>
+            <select id="deltaKeyOptions" class="price-select">
+                <option value="1 day - $5">1 Day - $5</option>
+                <option value="3 days - $8">3 Days - $8</option>
+                <option value="7 days - $12">7 Days - $12</option>
+                <option value="30 days - $23">30 Days - $23</option>
+            </select>
+            <button class="buy-btn" onclick="openCheckoutWithSelect('Delta Key','deltaKeyOptions')">Buy Now</button>
+        </div>
+        <div class="product-card">
+            <div class="product-icon pubg-icon">🎯</div>
+            <div class="product-title">PUBG Key</div>
+            <div class="product-price">Starting from $4</div>
+            <select id="pubgKeyOptions" class="price-select">
+                <option value="1 day - $4">1 Day - $4</option>
+                <option value="3 days - $7">3 Days - $7</option>
+                <option value="7 days - $11">7 Days - $11</option>
+                <option value="30 days - $22">30 Days - $22</option>
+            </select>
+            <button class="buy-btn" onclick="openCheckoutWithSelect('PUBG Key','pubgKeyOptions')">Buy Now</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Hamburger toggle
+const hamburger = document.getElementById('hamburgerLines');
+const menuLinks = document.getElementById('menuLinks');
+hamburger.addEventListener('click', () => {
+    menuLinks.style.display = menuLinks.style.display === 'flex' ? 'none' : 'flex';
+});
+function hideMenu(){ menuLinks.style.display='none'; }
+
+// Checkout product selection
+let currentProduct = '';
+let currentPrice = '';
+function openCheckoutWithSelect(productName, selectId){
+    const select = document.getElementById(selectId);
+    currentProduct = productName;
+    currentPrice = select.value;
+    localStorage.setItem('checkoutProduct', currentProduct);
+    localStorage.setItem('checkoutPrice', currentPrice);
+    window.location.href='checkout.html';
+}
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XeinHack - Checkout</title>
+<style>
+body {font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);margin:0;padding:0;color:#333;}
+.container {max-width:600px;margin:40px auto;padding:20px;background:white;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+h1,h2,h3{color:#333;margin-bottom:15px;}
+label {font-weight:bold;display:block;margin-bottom:5px;}
+input {width:100%;padding:12px;margin-bottom:20px;border:2px solid #ddd;border-radius:8px;font-size:1rem;}
+input:focus{border-color:#667eea;outline:none;}
+button {padding:12px 25px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;transition:transform 0.2s ease;}
+.checkout-btn{background:linear-gradient(45deg,#28a745,#20c997);color:white;width:100%;margin-top:10px;}
+.checkout-btn:hover{transform:scale(1.02);}
+.copy-btn{background:#667eea;color:white;padding:6px 12px;border-radius:5px;cursor:pointer;font-size:0.9rem;margin-top:5px;}
+.grid-row{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:10px 0;border-bottom:1px solid #ccc;}
+.back-btn{background:#6c757d;color:white;margin-top:15px;width:100%;}
+.payment-section{background:#f8f9fa;padding:15px;border-radius:10px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>🛒 Checkout</h2>
+
+<div class="grid-row">
+    <div>Selected Product:</div>
+    <div id="selectedProduct">Loading...</div>
+</div>
+
+<div class="grid-row">
+    <div>Telegram Username *</div>
+    <div><input type="text" id="telegramUsername" placeholder="@username"></div>
+</div>
+
+<!-- Email field removed if requested -->
+<!-- <div class="grid-row">
+    <div>Email (Optional)</div>
+    <div><input type="email" id="email" placeholder="your@email.com"></div>
+</div> -->
+
+<div class="payment-section">
+<h3>💳 Payment Information</h3>
+<div class="grid-row"><div>Network</div><div>TRC-20</div></div>
+<div class="grid-row">
+    <div>Wallet Address</div>
+    <div>
+        <span id="walletAddress">TEwKbkNdXqvNUG951nYTCRF6UjLGBn7pqc</span>
+        <button class="copy-btn" onclick="copyAddress()">Copy</button>
+    </div>
+</div>
+</div>
+
+<button class="checkout-btn" onclick="submitCheckout()">Submit Payment</button>
+<button class="back-btn" onclick="goBack()">← Back to Store</button>
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem('orders')||'[]');
+document.getElementById('selectedProduct').textContent = localStorage.getItem('checkoutProduct')+' - '+localStorage.getItem('checkoutPrice');
+
+function copyAddress(){
+    const address = document.getElementById('walletAddress').textContent;
+    navigator.clipboard.writeText(address);
+    alert('Wallet address copied!');
+}
+
+function generateOrderId(){
+    return 'XH'+Date.now().toString().slice(-6)+Math.random().toString(36).substr(2,3).toUpperCase();
+}
+
+function submitCheckout(){
+    const telegram = document.getElementById('telegramUsername').value.trim();
+    if(!telegram){ alert('Enter Telegram username'); return; }
+
+    const order = {
+        orderId: generateOrderId(),
+        product: localStorage.getItem('checkoutProduct'),
+        price: localStorage.getItem('checkoutPrice'),
+        telegram: telegram,
+        date: new Date().toLocaleDateString(),
+        time: new Date().toLocaleTimeString(),
+        status: 'Pending'
+    };
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    localStorage.setItem('lastOrder', JSON.stringify(order));
+    window.location.href='receipt.html';
+}
+
+function goBack(){ window.location.href='index.html'; }
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XeinHack - Receipt</title>
+<style>
+body {font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);margin:0;padding:0;color:#333;}
+.container {max-width:600px;margin:40px auto;padding:20px;background:white;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+h2{color:#667eea;margin-bottom:15px;}
+.grid-row{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:10px 0;border-bottom:1px solid #ccc;}
+.telegram-contact{background:linear-gradient(45deg,#0088cc,#229ED9);color:white;padding:20px;border-radius:10px;margin:20px 0;text-align:center;}
+.telegram-link{color:white;text-decoration:none;font-weight:bold;font-size:1.2rem;display:inline-block;margin:10px 0;padding:10px 20px;background:rgba(255,255,255,0.2);border-radius:25px;transition:background 0.3s ease;}
+.telegram-link:hover{background:rgba(255,255,255,0.3);}
+.back-btn{background:#6c757d;color:white;padding:12px 30px;border-radius:25px;cursor:pointer;width:100%;margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>🔄 Verifying Payment</h2>
+<p>Please wait while we verify your transaction</p>
+
+<div id="receiptDetails"></div>
+
+<div class="telegram-contact">
+<h3>📱 Contact for Key Delivery</h3>
+<a href="https://t.me/cocomelonqueen" class="telegram-link" target="_blank">@cocomelonqueen</a>
+<div style="background:#fff3cd;border:2px solid #ffeaa7;color:#856404;padding:10px;border-radius:5px;margin-top:10px;font-weight:bold;">
+📋 NOTE: Send BOTH payment screenshot and this receipt to the telegram account above
+</div>
+</div>
+
+<button class="back-btn" onclick="goBack()">← Back to Store</button>
+</div>
+
+<script>
+const order = JSON.parse(localStorage.getItem('lastOrder')||'{}');
+if(order){
+    const receiptDetails = document.getElementById('receiptDetails');
+    receiptDetails.innerHTML = `
+        <div class="grid-row"><div>Order ID:</div><div>${order.orderId}</div></div>
+        <div class="grid-row"><div>Product:</div><div>${order.product}</div></div>
+        <div class="grid-row"><div>Duration & Price:</div><div>${order.price}</div></div>
+        <div class="grid-row"><div>Telegram:</div><div>${order.telegram}</div></div>
+        <div class="grid-row"><div>Date:</div><div>${order.date}</div></div>
+        <div class="grid-row"><div>Time:</div><div>${order.time}</div></div>
+        <div class="grid-row"><div>Payment Method:</div><div>TRC-20 Wallet</div></div>
+        <div class="grid-row"><div>Wallet Address:</div><div>TEwKbkNdXqvNUG951nYTCRF6UjLGBn7pqc</div></div>
+    `;
+}
+
+function goBack(){ window.location.href='index.html'; }
+</script>
+</body>
+</html>
